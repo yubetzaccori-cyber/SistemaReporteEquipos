@@ -1,0 +1,11 @@
+# Sistema operativo
+Thumbs.db
+.DS_Store
+
+# Editor (se conserva la configuración de lanzamiento del proyecto)
+.vscode/*
+!.vscode/launch.json
+
+# Archivos de respaldo locales
+respaldo_mesa_ayuda*.json
+*.log

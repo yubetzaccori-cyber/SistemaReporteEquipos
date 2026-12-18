@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sistema de Gestión y Mesa de Ayuda TI para la administración de incidencias y equipos tecnológicos del instituto.">
+  <meta name="theme-color" content="#152744">
+  <title>Mesa de Ayuda TI | Instituto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-go="dashboard" aria-label="Ir al panel principal">
+        <span class="brand-mark">IT</span>
+        <span><strong>Mesa de Ayuda</strong><small>GESTIÓN TI · INSTITUTO</small></span>
+      </a>
+      <p class="side-label">MENÚ PRINCIPAL</p>
+      <nav class="nav-menu" aria-label="Menú principal">
+        <button class="nav-link active" data-view="dashboard"><i data-lucide="layout-dashboard"></i>Panel principal</button>
+        <button class="nav-link" data-view="helpdesk"><i data-lucide="life-buoy"></i>Mesa de ayuda<span class="nav-count" id="pendingBadge">0</span></button>
+        <button class="nav-link" data-view="inventory"><i data-lucide="monitor"></i>Inventario</button>
+        <button class="nav-link" data-view="reports"><i data-lucide="chart-no-axes-column-increasing"></i>Reportes</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="storage-note"><span class="storage-dot"></span><div><b id="storageStatus">Almacenamiento local</b><small>Datos guardados en este navegador</small></div></div>
+        <div class="sidebar-foot">Sistema de Gestión y Mesa de Ayuda TI<br><span>Versión 2.1.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menú"><i data-lucide="menu"></i></button>
+        <div class="breadcrumb">Instituto <span>/</span> <b id="crumb">Panel principal</b></div>
+        <div class="top-actions"><span class="today" id="today"></span><div class="avatar" aria-label="Soporte TI">TI</div></div>
+      </header>
+
+      <div class="startup-warning" id="startupWarning" role="alert" hidden></div>
+
+      <section class="page-view active" id="view-dashboard">
+        <div class="page-heading">
+          <div><p class="eyebrow">RESUMEN GENERAL</p><h1>Panel principal</h1><p class="subheading">Estado general del soporte y los recursos tecnológicos del instituto.</p></div>
+          <button class="btn btn-primary" data-go="helpdesk"><i data-lucide="plus"></i>Nueva incidencia</button>
+        </div>
+        <div class="stat-grid dashboard-stats">
+          <article class="stat-card"><div class="stat-top"><span>Total de incidencias</span><span class="stat-icon blue"><i data-lucide="clipboard-list"></i></span></div><strong id="statTotal">0</strong><small>Registros acumulados</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Pendientes</span><span class="stat-icon amber"><i data-lucide="clock-3"></i></span></div><strong id="statPending">0</strong><small>Requieren atención</small></article>
+          <article class="stat-card"><div class="stat-top"><span>En proceso</span><span class="stat-icon purple"><i data-lucide="refresh-cw"></i></span></div><strong id="statProgress">0</strong><small>Atención en curso</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Resueltas</span><span class="stat-icon green"><i data-lucide="circle-check"></i></span></div><strong id="statResolved">0</strong><small>Incidencias solucionadas</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Equipos</span><span class="stat-icon blue"><i data-lucide="monitor"></i></span></div><strong id="statAssets">0</strong><small>En el inventario TI</small></article>
+        </div>
+        <div class="demo-note"><i data-lucide="info"></i><p><strong>Datos de demostración:</strong> en una instalación nueva se cargan 5 incidencias y 5 equipos ficticios por navegador. Puedes editarlos o eliminarlos; los cambios se guardan automáticamente.</p></div>
+        <div class="content-grid">
+          <article class="panel chart-panel"><div class="panel-heading"><div><h2>Incidencias por estado</h2><p>Distribución de los registros actuales</p></div><span class="pill">Actualizado</span></div><div class="donut-wrap"><div class="donut" id="statusDonut"><div><strong id="donutTotal">0</strong><small>incidencias</small></div></div><div class="legend" id="statusLegend"></div></div></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Actividad reciente</h2><p>Últimas incidencias registradas</p></div><button class="text-btn" data-go="helpdesk">Ver todas <span aria-hidden="true">→</span></button></div><div id="recentList" class="recent-list"></div></article>
+        </div>
+        <article class="panel quick-panel"><div><h2>Accesos rápidos</h2><p>Administra las solicitudes y recursos del instituto.</p></div><div class="quick-actions">
+          <button class="quick-action" data-go="helpdesk"><span><i data-lucide="plus"></i></span><b>Registrar incidencia</b><small>Crear una solicitud de soporte</small></button>
+          <button class="quick-action" data-go="inventory"><span><i data-lucide="monitor"></i></span><b>Agregar equipo</b><small>Actualizar el inventario TI</small></button>
+          <button class="quick-action" data-go="reports"><span><i data-lucide="chart-no-axes-column"></i></span><b>Ver reportes</b><small>Consultar los indicadores</small></button>
+        </div></article>
+      </section>
+
+      <section class="page-view" id="view-helpdesk">
+        <div class="page-heading"><div><p class="eyebrow">SOPORTE TÉCNICO</p><h1>Mesa de ayuda</h1><p class="subheading">Registra, asigna y realiza seguimiento a las incidencias.</p></div><button class="btn btn-primary" id="newTicketBtn"><i data-lucide="plus"></i>Registrar incidencia</button></div>
+        <div class="toolbar">
+          <label class="search-box"><i data-lucide="search"></i><input id="ticketSearch" type="search" placeholder="Buscar por código, solicitante, asunto..." aria-label="Buscar incidencias"></label>
+          <select id="statusFilter" aria-label="Filtrar por estado"><option value="">Todos los estados</option><option>Pendiente</option><option>En proceso</option><option>Resuelto</option></select>
+          <select id="priorityFilter" aria-label="Filtrar por prioridad"><option value="">Todas las prioridades</option><option>Baja</option><option>Media</option><option>Alta</option><option>Crítica</option></select>
+          <select id="ticketCategoryFilter" aria-label="Filtrar por categoría"><option value="">Todas las categorías</option><option>Hardware</option><option>Software</option><option>Redes</option><option>Accesos</option><option>Impresión</option><option>Otro</option></select>
+        </div>
+        <article class="panel table-panel">
+          <div class="panel-heading"><div><h2>Listado de incidencias</h2><p id="ticketCount">0 incidencias</p></div><button class="btn btn-light btn-small" id="exportTickets"><i data-lucide="download"></i>Exportar CSV</button></div>
+          <div class="table-wrap"><table><thead><tr><th>CÓDIGO</th><th>ASUNTO</th><th>SOLICITANTE</th><th>PRIORIDAD</th><th>ESTADO</th><th>FECHA</th><th>ACCIONES</th></tr></thead><tbody id="ticketTable"></tbody></table></div>
+          <div id="ticketEmpty" class="empty-state">No hay incidencias que coincidan. Registra una nueva solicitud.</div>
+        </article>
+      </section>
+
+      <section class="page-view" id="view-inventory">
+        <div class="page-heading"><div><p class="eyebrow">RECURSOS TECNOLÓGICOS</p><h1>Inventario de equipos</h1><p class="subheading">Control de los equipos tecnológicos del instituto.</p></div><button class="btn btn-primary" id="newAssetBtn"><i data-lucide="plus"></i>Agregar equipo</button></div>
+        <div class="stat-grid inventory-stats">
+          <article class="stat-card"><div class="stat-top"><span>Total de equipos</span><span class="stat-icon blue"><i data-lucide="monitor"></i></span></div><strong id="assetTotal">0</strong><small>Equipos registrados</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Operativos</span><span class="stat-icon green"><i data-lucide="circle-check"></i></span></div><strong id="assetWorking">0</strong><small>En funcionamiento</small></article>
+          <article class="stat-card"><div class="stat-top"><span>En mantenimiento</span><span class="stat-icon amber"><i data-lucide="settings-2"></i></span></div><strong id="assetRepair">0</strong><small>Requieren revisión</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Fuera de servicio</span><span class="stat-icon red"><i data-lucide="circle-x"></i></span></div><strong id="assetOut">0</strong><small>No disponibles</small></article>
+        </div>
+        <div class="toolbar">
+          <label class="search-box"><i data-lucide="search"></i><input id="assetSearch" type="search" placeholder="Buscar equipo, código, serie o ubicación..." aria-label="Buscar equipos"></label>
+          <select id="assetStatusFilter" aria-label="Filtrar equipos por estado"><option value="">Todos los estados</option><option>Operativo</option><option>En mantenimiento</option><option>Fuera de servicio</option></select>
+          <select id="assetCategoryFilter" aria-label="Filtrar equipos por categoría"><option value="">Todas las categorías</option><option>Computadora</option><option>Impresora</option><option>Proyector</option><option>Router</option><option>Otro</option></select>
+        </div>
+        <article class="panel table-panel">
+          <div class="panel-heading"><div><h2>Equipos registrados</h2><p id="assetCount">0 equipos</p></div><button class="btn btn-light btn-small" id="exportAssets"><i data-lucide="download"></i>Exportar CSV</button></div>
+          <div class="table-wrap"><table><thead><tr><th>CÓDIGO</th><th>EQUIPO</th><th>CATEGORÍA</th><th>UBICACIÓN</th><th>ESTADO</th><th>ACCIONES</th></tr></thead><tbody id="assetTable"></tbody></table></div>
+          <div id="assetEmpty" class="empty-state">Todavía no hay equipos registrados.</div>
+        </article>
+      </section>
+
+      <section class="page-view" id="view-reports">
+        <div class="page-heading"><div><p class="eyebrow">ANÁLISIS E INDICADORES</p><h1>Reportes</h1><p class="subheading">Indicadores, actividad y copias de seguridad de este navegador.</p></div><div class="report-actions"><button class="btn btn-light" id="exportReportBtn"><i data-lucide="file-spreadsheet"></i>Exportar reporte CSV</button><button class="btn btn-primary" id="downloadBackupBtn"><i data-lucide="download"></i>Descargar respaldo JSON</button></div></div>
+        <div class="stat-grid report-stats">
+          <article class="stat-card"><div class="stat-top"><span>Incidencias</span><span class="stat-icon blue"><i data-lucide="clipboard-list"></i></span></div><strong id="reportTickets">0</strong><small>Total registrado</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Resolución</span><span class="stat-icon green"><i data-lucide="circle-check"></i></span></div><strong id="resolutionRate">0%</strong><small>Incidencias resueltas</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Equipos</span><span class="stat-icon purple"><i data-lucide="monitor"></i></span></div><strong id="reportAssets">0</strong><small>Total inventariado</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Cambios</span><span class="stat-icon amber"><i data-lucide="history"></i></span></div><strong id="reportHistoryCount">0</strong><small>Eventos en el historial</small></article>
+        </div>
+        <div class="content-grid report-grid">
+          <article class="panel"><div class="panel-heading"><div><h2>Incidencias por estado</h2><p>Resumen cuantitativo</p></div></div><div id="reportStatusBars" class="bar-list"></div></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Incidencias por prioridad</h2><p>Nivel de atención requerido</p></div></div><div id="reportPriorityBars" class="bar-list"></div></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Incidencias por categoría</h2><p>Tipos de solicitudes reportadas</p></div></div><div id="reportCategoryBars" class="bar-list"></div></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Equipos por estado</h2><p>Disponibilidad del inventario</p></div></div><div id="reportAssetBars" class="bar-list"></div></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Equipos por categoría</h2><p>Distribución del inventario TI</p></div></div><div id="reportAssetCategoryBars" class="bar-list"></div></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Actividad mensual</h2><p>Incidencias registradas en los últimos seis meses</p></div></div><div class="monthly-chart-wrap"><canvas id="monthlyChart" aria-label="Gráfico de incidencias mensuales"></canvas><div id="monthlyFallback" class="bar-list"></div></div></article>
+        </div>
+        <div class="content-grid history-grid">
+          <article class="panel"><div class="panel-heading"><div><h2>Historial de modificaciones</h2><p>Últimas acciones realizadas</p></div></div><div id="reportHistory" class="history-list"></div></article>
+          <article class="panel backup-panel"><div class="backup-icon"><i data-lucide="shield-check"></i></div><div><h2>Respaldo y restauración</h2><p>Los registros permanecen en LocalStorage de este navegador. Descarga una copia JSON y guárdala en un lugar seguro. Restaurar un respaldo reemplaza todos los datos actuales.</p><div class="backup-actions"><button class="btn btn-light btn-small" id="importBackupBtn"><i data-lucide="upload"></i>Importar respaldo JSON</button><input id="backupFile" type="file" accept=".json,application/json" hidden></div></div></article>
+        </div>
+      </section>
+      <footer class="main-footer">Sistema de Gestión y Mesa de Ayuda TI <span>·</span> Proyecto académico <span>·</span> v2.1.0</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="ticketModal" role="presentation">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="ticketModalTitle">
+      <div class="modal-head"><div><p class="eyebrow">MESA DE AYUDA</p><h2 id="ticketModalTitle">Registrar incidencia</h2></div><button class="close-btn" data-close="ticketModal" aria-label="Cerrar"><i data-lucide="x"></i></button></div>
+      <form id="ticketForm" novalidate>
+        <input type="hidden" id="ticketId">
+        <label>Nombre del solicitante<input id="requester" required maxlength="70" autocomplete="name" placeholder="Ej. Juan Pérez"></label>
+        <label>Área o programa académico<input id="department" required maxlength="70" placeholder="Ej. Administración"></label>
+        <label>Asunto<input id="subject" required maxlength="100" placeholder="Ej. Equipo no enciende"></label>
+        <label>Descripción del problema<textarea id="description" required rows="3" maxlength="500" placeholder="Describe brevemente el problema..."></textarea></label>
+        <div class="form-row"><label>Categoría<select id="ticketCategory" required><option>Hardware</option><option>Software</option><option>Redes</option><option>Accesos</option><option>Impresión</option><option>Otro</option></select></label><label>Prioridad<select id="priority" required><option>Baja</option><option selected>Media</option><option>Alta</option><option>Crítica</option></select></label></div>
+        <div class="form-row"><label>Estado<select id="ticketStatus" required><option>Pendiente</option><option>En proceso</option><option>Resuelto</option></select></label><label>Responsable<input id="assignee" maxlength="70" placeholder="Nombre del técnico"></label></div>
+        <div class="modal-actions"><button type="button" class="btn btn-light" data-close="ticketModal">Cancelar</button><button class="btn btn-primary" type="submit">Guardar incidencia</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="assetModal" role="presentation">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="assetModalTitle">
+      <div class="modal-head"><div><p class="eyebrow">INVENTARIO TI</p><h2 id="assetModalTitle">Agregar equipo</h2></div><button class="close-btn" data-close="assetModal" aria-label="Cerrar"><i data-lucide="x"></i></button></div>
+      <form id="assetForm" novalidate>
+        <input type="hidden" id="assetId">
+        <label>Nombre del equipo<input id="assetName" required maxlength="90" placeholder="Ej. Computadora de escritorio"></label>
+        <div class="form-row"><label>Categoría<select id="assetCategory" required><option>Computadora</option><option>Impresora</option><option>Proyector</option><option>Router</option><option>Otro</option></select></label><label>Estado<select id="assetStatus" required><option>Operativo</option><option>En mantenimiento</option><option>Fuera de servicio</option></select></label></div>
+        <div class="form-row"><label>Marca<input id="assetBrand" maxlength="70" placeholder="Ej. Dell"></label><label>Modelo<input id="assetModel" maxlength="70" placeholder="Ej. OptiPlex 7010"></label></div>
+        <label>Número de serie<input id="assetSerial" maxlength="90" placeholder="Identificador del fabricante"></label>
+        <label>Ubicación<input id="assetLocation" required maxlength="90" placeholder="Ej. Laboratorio 1"></label>
+        <label>Observaciones<textarea id="assetNotes" rows="3" maxlength="300" placeholder="Detalles adicionales del equipo"></textarea></label>
+        <div class="modal-actions"><button type="button" class="btn btn-light" data-close="assetModal">Cancelar</button><button class="btn btn-primary" type="submit">Guardar equipo</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="detailModal" role="presentation">
+    <section class="modal detail-modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <div class="modal-head"><div><p class="eyebrow">DETALLE DEL REGISTRO</p><h2 id="detailTitle"></h2></div><button class="close-btn" data-close="detailModal" aria-label="Cerrar"><i data-lucide="x"></i></button></div>
+      <div id="detailContent"></div>
+      <div class="modal-actions"><button type="button" class="btn btn-light" data-close="detailModal">Cerrar</button><button type="button" class="btn btn-primary" id="detailEditBtn"><i data-lucide="pencil"></i>Editar</button></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/incidentes.js"></script>
+  <script src="js/inventario.js"></script>
+  <script src="js/reportes.js"></script>
+</body>
+</html>

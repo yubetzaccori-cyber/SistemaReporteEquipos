@@ -1,0 +1,310 @@
+.brand {
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand > span:last-child {
+  display: block;
+}
+
+.brand small {
+  display: block;
+  color: #98a5b7;
+  font-size: 9px;
+  letter-spacing: 1.1px;
+  margin-top: 4px;
+}
+
+.nav-link svg,
+.btn svg,
+.text-btn svg,
+.quick-action svg,
+.icon-btn svg,
+.close-btn svg,
+.mobile-menu svg,
+.search-box svg,
+.backup-icon svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+.nav-link svg {
+  width: 18px;
+  height: 18px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dashboard-stats {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.demo-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: -4px 0 18px;
+  padding: 11px 13px;
+  border: 1px solid #dceaff;
+  border-radius: 9px;
+  background: #f5f9ff;
+  color: #64758e;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.demo-note svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: #3478f6;
+}
+
+.demo-note p {
+  margin: 0;
+}
+
+.demo-note strong {
+  color: #43536c;
+}
+
+.report-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.toolbar .search-box {
+  display: flex;
+  min-width: 220px;
+  min-height: 38px;
+  margin: 0;
+}
+
+.toolbar .search-box input {
+  min-width: 0;
+}
+
+.cell-subtitle {
+  display: block;
+  margin-top: 4px;
+  color: #96a2b1;
+  font-size: 9px;
+  font-weight: 400;
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  min-width: 29px;
+  min-height: 28px;
+}
+
+.danger-action:hover {
+  background: #fff0f0;
+  color: #d94c57;
+}
+
+.report-actions,
+.backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.report-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.monthly-chart-wrap {
+  height: 230px;
+  position: relative;
+}
+
+#monthlyFallback:empty {
+  display: none;
+}
+
+.history-grid {
+  grid-template-columns: 1.2fr 1fr;
+  margin-top: 18px;
+}
+
+.history-list {
+  display: grid;
+  gap: 13px;
+}
+
+.history-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.history-marker {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 auto;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: #3478f6;
+  box-shadow: 0 0 0 4px #edf4ff;
+}
+
+.history-item b,
+.history-item small {
+  display: block;
+}
+
+.history-item b {
+  color: #43536c;
+  font-size: 10px;
+}
+
+.history-item small {
+  margin-top: 4px;
+  color: #8b98aa;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.history-empty {
+  margin: 0;
+  color: #9aa6b6;
+  font-size: 11px;
+}
+
+.history-heading {
+  margin: 20px 0 13px;
+  font: 800 12px Manrope, sans-serif;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin: 0;
+}
+
+.detail-grid > div {
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #edf1f6;
+  border-radius: 8px;
+}
+
+.detail-grid dt {
+  color: #8b98aa;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.detail-grid dd {
+  margin: 6px 0 0;
+  color: #43536c;
+  font-size: 11px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.detail-grid .detail-wide {
+  grid-column: 1 / -1;
+}
+
+.detail-modal {
+  width: min(100%, 620px);
+}
+
+.startup-warning {
+  margin: -15px 0 24px;
+  padding: 12px 15px;
+  border: 1px solid #f1d08b;
+  border-radius: 9px;
+  background: #fff8e9;
+  color: #8c5c13;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.storage-warning {
+  color: #bd7815;
+}
+
+.toast-error {
+  background: #922f3b;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+@media (max-width: 1100px) {
+  .dashboard-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .dashboard-stats,
+  .report-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .report-grid,
+  .history-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .report-actions {
+    width: 100%;
+  }
+
+  .report-actions .btn {
+    flex: 1 1 170px;
+  }
+
+  .toolbar .search-box {
+    flex-basis: 100%;
+  }
+
+  .detail-grid {
+    gap: 9px;
+  }
+
+  .detail-grid > div {
+    padding: 9px;
+  }
+}
+
+@media (max-width: 420px) {
+  .dashboard-stats,
+  .report-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .form-row,
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-grid .detail-wide {
+    grid-column: auto;
+  }
+
+  .report-actions .btn {
+    width: 100%;
+    flex-basis: 100%;
+  }
+
+  .modal {
+    padding: 17px;
+  }
+}
